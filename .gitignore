@@ -10,3 +10,6 @@ build
 
 # Local Postgres data directory used by docker/docker-compose.yml by default
 .data/
+
+# Maven build output
+target/
