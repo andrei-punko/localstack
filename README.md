@@ -90,6 +90,7 @@ The script validates local DB readiness before backend startup:
 - The same script reads all properties matching `aws.*-queue` and auto-creates corresponding SQS queues.
 - AWS clients are redirected to `http://localhost:4566`.
 - LocalStack resources are initialized from the same `application-localstack.properties` file.
+- Postgres data is stored in `docker/.data/db-andd3dfx-server` by default (ignored by git). To keep it elsewhere, set the `DOCKER_DB_DIR` environment variable to an absolute path before starting the containers (e.g. `set DOCKER_DB_DIR=C:\data\localstack` on Windows or `export DOCKER_DB_DIR=~/localstack-data` on Linux/macOS).
 
 ## Service checklists
 

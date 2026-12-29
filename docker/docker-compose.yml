@@ -7,7 +7,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - ${DOCKER_DB_DIR}/db-andd3dfx-server:/var/lib/postgresql/data
+      - ${DOCKER_DB_DIR:-./.data}/db-andd3dfx-server:/var/lib/postgresql/data
       - ../src/main/resources/db/db-init.sql:/docker-entrypoint-initdb.d/01-db-init.sql
       - ../src/sql/docker-db-user-init.sql:/docker-entrypoint-initdb.d/02-docker-db-user-init.sql
     command: postgres -c 'fsync=off' -c 'shared_preload_libraries=pg_stat_statements,auto_explain' -c 'pg_stat_statements.track=all' -c 'max_connections=100' -c 'auto_explain.log_analyze=1' -c 'auto_explain.log_buffers=1' -c 'auto_explain.log_min_duration=10000' -c 'auto_explain.log_verbose=1'

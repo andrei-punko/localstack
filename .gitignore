@@ -7,3 +7,6 @@
 
 # Ignore Gradle build output directory
 build
+
+# Local Postgres data directory used by docker/docker-compose.yml by default
+.data/
